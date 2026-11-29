@@ -9,6 +9,18 @@ const catalogs = { es: esCatalog as Record<string, string>, de: deCatalog as Rec
 // generation. Translate those exact source strings rather than showing English
 // inside localized pages.
 const supplemental: Record<string, { es: string; de: string }> = {
+  "We publish in Spanish, English and German. We explain German terms alongside practical steps and point out where rules or procedures vary by city or personal circumstances.": {
+    es: "Publicamos en español, inglés y alemán. Explicamos los términos alemanes junto a los pasos que debes seguir e indicamos cuándo los requisitos cambian según la ciudad o tu situación.",
+    de: "Wir veröffentlichen auf Spanisch, Englisch und Deutsch. Wir erklären deutsche Fachbegriffe anhand konkreter Schritte und weisen darauf hin, wenn Regeln oder Abläufe von der Stadt oder der persönlichen Situation abhängen.",
+  },
+  "Examples and calculators": {
+    es: "Ejemplos y calculadoras",
+    de: "Beispiele und Rechner",
+  },
+  "We identify illustrative budgets and list the inputs behind each calculation. When a fee, limit or deadline comes from an authority, we link to it so readers can check the rule independently.": {
+    es: "Identificamos los presupuestos de ejemplo y mostramos los importes que usamos en cada cálculo. Si una tasa, un límite o un plazo procede de un organismo público, enlazamos la fuente para que puedas comprobarlo.",
+    de: "Wir kennzeichnen Beispielbudgets und legen die Annahmen hinter den Berechnungen offen. Bei amtlichen Gebühren, Grenzwerten und Fristen verlinken wir die zuständige Stelle, damit du die Regel selbst prüfen kannst.",
+  },
   "GermanyBase is edited from Germany. We use first-hand checks of everyday processes where useful, then verify time-sensitive rules, prices and deadlines against the responsible official or primary source.": {
     es: "GermanyBase se edita desde Alemania. Cuando resulta útil, comprobamos de primera mano los procesos cotidianos y verificamos las normas, los precios y los plazos que pueden cambiar utilizando la fuente oficial o primaria responsable.",
     de: "GermanyBase wird in Deutschland redaktionell betreut. Wo es sinnvoll ist, prüfen wir alltägliche Abläufe aus eigener Erfahrung und gleichen zeitabhängige Regeln, Preise und Fristen mit den zuständigen amtlichen oder primären Quellen ab.",

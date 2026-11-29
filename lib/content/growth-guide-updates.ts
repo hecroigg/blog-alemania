@@ -1,11 +1,13 @@
 import { euros, moveBudget, moveExamples } from "@/lib/budget-scenarios";
+import { exactGuidePath } from "@/lib/exact-guide-routes";
 import { type SiteLocale, toolUrl } from "@/lib/locale-paths";
 import type { Guide } from "@/lib/types";
 
-type Update = Partial<Pick<Guide, "title" | "description" | "summary" | "sources" | "related">>
+type Update = Partial<Pick<Guide, "title" | "description" | "summary" | "eyebrow" | "sources" | "related">>
   & Pick<Guide, "sections"> & { faqs?: Guide["faqs"]; takeaways?: Guide["takeaways"] };
 
 const depositLaw = "https://www.gesetze-im-internet.de/bgb/__551.html";
+const housingRegistration = "https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration";
 const jobsPortal = "https://www.arbeitsagentur.de/jobsuche/";
 const internationalJobs = "https://www.make-it-in-germany.com/en/working-in-germany/job-listings";
 const recognition = "https://www.anerkennung-in-deutschland.de/html/en/index.php";
@@ -19,6 +21,19 @@ const challenge = "https://www.gesetze-im-internet.de/kschg/__4.html";
 function moveUpdate(locale: SiteLocale): Update {
   const copy = {
     es: {
+      eyebrow: "Mudanza y presupuesto",
+      takeaways: ["Pide el precio completo del alquiler y separa la fianza, que inmoviliza parte de tu ahorro.", "Cuenta los alquileres y las cuotas de fianza que vencen antes de tu primera nómina.", "Si necesitas un alojamiento provisional, calcula las noches que pagarás además del alquiler definitivo."],
+      registration: "Qué preguntar antes de reservar alojamiento",
+      registrationCopy: "Pide por escrito el desglose de Kaltmiete (alquiler base), Warmmiete (total con gastos incluidos según contrato) y fianza. Pregunta si la electricidad o internet van aparte. Si vas a residir en esa dirección y necesitas registrarte, confirma quién te facilitará la Wohnungsgeberbestätigung y a partir de qué fecha.",
+      registrationMessage: "Puedes preguntar «Könnten Sie mir bitte die Warmmiete, die Kaution und den frühesten Einzugstermin nennen? Bekomme ich beim Einzug eine Wohnungsgeberbestätigung?». Así confirmas el alquiler con gastos, la fianza, la primera fecha de entrada y el justificante de alojamiento antes de comprometer dinero.",
+      registrationLink: "Cómo hacer el Anmeldung",
+      registrationNote: "Qué documentos se suelen pedir y cómo encontrar tu oficina.",
+      calculatorTitle: "Calculadora de presupuesto para la mudanza",
+      calculatorIntro: "Introduce el alquiler de tu oferta, la fianza acordada y las mensualidades que vencen antes de cobrar. Añade el alojamiento temporal y un margen para imprevistos para ver qué parte del ahorro necesitas tener disponible.",
+      calculatorLink: "Calcular el dinero que necesito hasta cobrar",
+      calculatorNote: "Compara fianza completa y en cuotas con tus propios importes.",
+      documentsQuestion: "¿Qué preparo si todavía no he firmado un contrato?",
+      documentsAnswer: "Confirma tu vía de residencia o trabajo antes de fijar la mudanza. Ten a mano tu documento de identidad, prueba de empleo o matrícula si corresponde y documentación del seguro. Para el alojamiento temporal, comprueba el coste de extender la reserva una semana y la política de cancelación.",
       title: "¿Cuánto dinero necesito para mudarme a Alemania?",
       description: "Calcula cuánto ahorrar para mudarte a Alemania. Ejemplos de 3.200 € en un piso compartido y 4.750 € en un piso propio, con alquiler y fianza desglosados.",
       summary: "Como punto de partida, una persona puede presupuestar 3.200 € para instalarse en una habitación compartida o 4.750 € para un piso propio. Son ejemplos que incluyen el primer alquiler, la fianza completa, gastos de llegada y un colchón. Ajusta las cifras a tus ofertas y a la fecha de tu primera nómina.",
@@ -34,6 +49,19 @@ function moveUpdate(locale: SiteLocale): Update {
       q: "¿Cuánto necesito si voy a Alemania sin trabajo?", a: "Añade al cálculo todos los meses que preveas vivir sin ingresos. Si tu alquiler con gastos es de 850 € y el resto de tus gastos asciende a 550 €, cada mes adicional sin ingresos requiere 1.400 €. Aclara también el coste del seguro antes de viajar.",
     },
     en: {
+      eyebrow: "Moving and budgeting",
+      takeaways: ["Get a breakdown of the rent and set aside the deposit, which ties up part of your savings.", "Count each rent payment and deposit instalment that falls before your first payday.", "If you need a short-term stay, include any nights you will pay for alongside your permanent rent."],
+      registration: "What to ask before booking accommodation",
+      registrationCopy: "Ask for the Kaltmiete (base rent), Warmmiete (rent with the charges listed in the lease) and deposit in writing. Check whether electricity or internet will cost extra. If you will live at that address and need to register, ask who will issue the Wohnungsgeberbestätigung and when.",
+      registrationMessage: "You can ask “Könnten Sie mir bitte die Warmmiete, die Kaution und den frühesten Einzugstermin nennen? Bekomme ich beim Einzug eine Wohnungsgeberbestätigung?” This checks the rent with charges, deposit, earliest move-in date and proof of occupancy before you commit money.",
+      registrationLink: "Register your address in Germany",
+      registrationNote: "Documents to prepare and how to find your local office.",
+      calculatorTitle: "Moving budget calculator",
+      calculatorIntro: "Enter the rent in your offer, the agreed deposit and the rental payments due before payday. Add temporary housing and a buffer to see how much money you need available.",
+      calculatorLink: "Work out your budget until payday",
+      calculatorNote: "Compare paying the full deposit and paying in instalments using your own figures.",
+      documentsQuestion: "What should I prepare if I have not signed a lease?",
+      documentsAnswer: "Check your residence or work route before fixing a moving date. Have your ID, proof of employment or enrolment if applicable, and insurance papers to hand. For a short-term stay, check the cancellation terms and how much it would cost to extend your booking by a week.",
       title: "How Much Money Do You Need to Move to Germany?",
       description: "Budget your move to Germany with two worked examples: €3,200 for a shared flat or €4,750 for your own flat. Includes the deposit and a moving calculator.",
       summary: "A single person could budget €3,200 to move into a shared flat in Germany, or €4,750 for their own flat. Both examples include the first month’s rent, a full deposit, setup costs and a reserve. Adjust the amounts to the listings you can secure and the date of your first paycheque.",
@@ -49,6 +77,19 @@ function moveUpdate(locale: SiteLocale): Update {
       q: "How much should I save to move to Germany without a job?", a: "Set aside enough for each month you expect to have no earnings. If rent including charges is €850 and everything else comes to €550, each additional month costs €1,400. Check your health coverage costs before leaving.",
     },
     de: {
+      eyebrow: "Umzug und Budget",
+      takeaways: ["Frag nach der Aufschlüsselung der Miete und plane die Kaution separat ein. Sie bindet einen Teil deiner Ersparnisse.", "Zähle die Mieten und Kautionsraten, die vor deinem ersten Gehalt fällig werden.", "Plane die Nächte in der Übergangsunterkunft ein, die du zusätzlich zur neuen Wohnung bezahlst."],
+      registration: "Was du vor der Buchung einer Unterkunft klären solltest",
+      registrationCopy: "Lass dir Nettokaltmiete, Warmmiete und Kaution schriftlich nennen. Kläre, ob Strom oder Internet extra berechnet werden. Wenn du dort wohnst und dich anmelden musst, frag, wer dir die Wohnungsgeberbestätigung ausstellt und wann du sie erhältst.",
+      registrationMessage: "Frag zum Beispiel: „Könnten Sie mir bitte die Warmmiete, die Kaution und den frühesten Einzugstermin nennen? Bekomme ich beim Einzug eine Wohnungsgeberbestätigung?“ So kennst du Betrag, Datum und Unterlagen, bevor du Geld ausgibst.",
+      registrationLink: "Wohnsitz in Deutschland anmelden",
+      registrationNote: "Welche Unterlagen du brauchst und wie du die zuständige Stelle findest.",
+      calculatorTitle: "Budgetrechner für deinen Umzug",
+      calculatorIntro: "Trag die Warmmiete, die vereinbarte Kaution und die Zahl der vor deinem ersten Gehalt fälligen Mieten ein. Ergänze die Übergangsunterkunft und eine Rücklage für Unvorhergesehenes.",
+      calculatorLink: "Budget bis zum ersten Gehalt berechnen",
+      calculatorNote: "Vergleiche die volle Kaution mit der Ratenzahlung anhand deiner eigenen Beträge.",
+      documentsQuestion: "Was kann ich vorbereiten, bevor ich eine Wohnung gefunden habe?",
+      documentsAnswer: "Kläre vor der Terminplanung, welche Regeln für Aufenthalt und Arbeit gelten. Halte Ausweis, Versicherungsunterlagen und gegebenenfalls Arbeitsvertrag oder Immatrikulationsbescheinigung bereit. Prüfe bei einer Übergangsunterkunft, was eine zusätzliche Woche kostet und wie die Stornierung geregelt ist.",
       title: "Umzug nach Deutschland: Wie viel Geld brauchst du?",
       description: "Was kostet ein Umzug nach Deutschland? Zwei Rechenbeispiele mit 3.200 € fürs WG-Zimmer und 4.750 € für eine eigene Wohnung, dazu ein Budgetrechner.",
       summary: "Als alleinstehende Person kannst du beispielhaft mit 3.200 € für ein WG-Zimmer oder 4.750 € für eine eigene Wohnung rechnen. Darin stecken die erste Warmmiete, die volle Kaution, Startkosten und eine Rücklage. Passe das Budget an deine Wohnungsangebote und den Termin der ersten Gehaltszahlung an.",
@@ -69,14 +110,29 @@ function moveUpdate(locale: SiteLocale): Update {
     return [rent, deposit, setup, reserve, full, first];
   });
   return {
-    title: copy.title, description: copy.description, summary: copy.summary,
+    title: copy.title, description: copy.description, summary: copy.summary, eyebrow: copy.eyebrow, takeaways: copy.takeaways,
     sections: [{
       heading: copy.heading, paragraphs: [copy.intro, copy.installments],
       table: { caption: copy.caption, columns: copy.columns, rows: copy.rows.map((label, index) => [label, ...values.map((example) => euros(locale, example[index]))]) },
       resources: [{ label: copy.calculator, note: copy.note, url: toolUrl(locale, "cost-of-living") }],
-    }, { heading: copy.cashHeading, paragraphs: [copy.cash, copy.overlap] }],
-    faqs: [{ question: copy.q, answer: copy.a }],
-    sources: [{ name: "§ 551 BGB", url: depositLaw }],
+    }, {
+      heading: copy.cashHeading, paragraphs: [copy.cash, copy.overlap],
+    }, {
+      heading: copy.registration, paragraphs: [copy.registrationCopy, copy.registrationMessage],
+      resources: [{ label: copy.registrationLink, note: copy.registrationNote, url: exactGuidePath(locale, "anmeldung") }],
+    }, {
+      id: "move-budget", heading: copy.calculatorTitle, paragraphs: [copy.calculatorIntro],
+      resources: [{ label: copy.calculatorLink, note: copy.calculatorNote, url: toolUrl(locale, "moving-budget") }],
+    }],
+    faqs: [
+      { question: copy.q, answer: copy.a },
+      { question: copy.documentsQuestion, answer: copy.documentsAnswer },
+    ],
+    sources: [
+      { name: "§ 551 BGB", url: depositLaw },
+      { name: "§ 19 BMG", url: "https://www.gesetze-im-internet.de/bmg/__19.html" },
+      { name: "Make it in Germany", url: housingRegistration },
+    ],
     related: ["cities-germany-1800-euros", "jobs-without-german"],
   };
 }
@@ -241,8 +297,7 @@ export function refinePriorityGuide(guide: Guide, slug: string, locale: SiteLoca
   let update: Update;
   switch (slug) {
     case "moving-to-germany":
-      update = moveUpdate(locale);
-      break;
+      return { ...guide, ...moveUpdate(locale), updated: "2026-11-29", readingMinutes: 5 };
     case "jobs-without-german":
       update = {
         ...jobsUpdate[locale],

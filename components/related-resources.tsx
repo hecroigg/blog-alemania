@@ -19,8 +19,8 @@ type Topic = {
 const topics: Record<string, Topic> = {
   "moving-to-germany": {
     guideSlugs: ["moving-to-germany", "first-30-days-germany", "anmeldung-germany"],
-    tool: "first-30-days",
-    toolTitle: { en: "Plan your first 30 days", es: "Planifica tus primeros 30 días", de: "Die ersten 30 Tage planen" },
+    tool: "moving-budget",
+    toolTitle: { en: "Calculate how much cash you need for the move", es: "Calcula el presupuesto de tu mudanza", de: "Umzugskosten berechnen" },
     hub: "moving-to-germany",
     hubTitle: { en: "Moving to Germany", es: "Mudarse a Alemania", de: "Umzug nach Deutschland" },
   },

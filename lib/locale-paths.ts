@@ -83,6 +83,7 @@ export function cityFromSlug(locale: SiteLocale, slug: string): string | null {
 }
 
 const tools = {
+  "moving-budget": { en: "moving-budget", es: "presupuesto-mudanza", de: "umzugskosten-rechner" },
   "anmeldung-finder": { en: "anmeldung-finder", es: "buscador-anmeldung", de: "anmeldung-finder" },
   "cost-of-living": { en: "cost-of-living", es: "coste-de-vida", de: "lebenshaltungskosten" },
   "compare-cities": { en: "compare-cities", es: "comparar-ciudades", de: "staedte-vergleichen" },

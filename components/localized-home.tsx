@@ -8,12 +8,12 @@ import { getLocalizedExactGuide } from "@/lib/content/localized-exact-guides";
 import { exactGuidePath } from "@/lib/exact-guide-routes";
 import type { ExactGuideKey } from "@/lib/exact-guide-slugs";
 import { absoluteUrl } from "@/lib/site";
-import { sectionPath } from "@/lib/locale-paths";
+import { sectionPath, toolUrl } from "@/lib/locale-paths";
 
 export type PublicLanguage = "en" | "de";
 type Copy = {
   intro: string; title: string; description: string; start: string; all: string;
-  reminder: string; official: string;
+  reminder: string; official: string; budget: string;
   sections: { id: string; label: string; title: string; description: string; keys: readonly ExactGuideKey[] }[];
 };
 
@@ -21,7 +21,7 @@ const copy: Record<PublicLanguage, Copy> = {
   en: {
     intro: "GermanyBase · English", title: "Living and working in Germany, made clearer",
     description: "Practical information on registration, employment, health cover and daily life in Germany. Start with the question you need to answer.",
-    start: "Start with paperwork", all: "All English guides",
+    start: "Start with paperwork", all: "All English guides", budget: "Calculate your moving budget",
     reminder: "GermanyBase is independent and is not a government service. Laws and requirements vary by situation and date. Check the responsible authority before making decisions.",
     official: "German administration portal",
     sections: [
@@ -33,7 +33,7 @@ const copy: Record<PublicLanguage, Copy> = {
   de: {
     intro: "GermanyBase · Deutsch", title: "Leben und Arbeiten in Deutschland – einfach erklärt",
     description: "Praktische Informationen zu Anmeldung, Beschäftigung, Krankenversicherung und Alltag. Beginnen Sie bei der Frage, die Sie gerade beschäftigt.",
-    start: "Mit den Behördengängen beginnen", all: "Alle deutschen Ratgeber",
+    start: "Mit den Behördengängen beginnen", all: "Alle deutschen Ratgeber", budget: "Umzugskosten berechnen",
     reminder: "GermanyBase ist unabhängig und keine Behörde. Gesetze und Anforderungen hängen von der persönlichen Situation ab und können sich ändern. Prüfen Sie die Angaben bei den zuständigen Stellen.",
     official: "Verwaltungsportal des Bundes",
     sections: [
@@ -75,7 +75,8 @@ export function LocalizedHome({ locale }: { locale: PublicLanguage }) {
               <p>{page.description}</p>
               <div className="hero-actions">
                 <Link className="button button-primary button-large" href={"/" + locale + "#documents"}>{page.start} <Icon name="arrow" /></Link>
-                <Link className="button button-secondary button-large" href={sectionPath(locale,"guides")}>{page.all}</Link>
+                <Link className="button button-secondary button-large" href={toolUrl(locale, "moving-budget")}>{page.budget}</Link>
+                <Link className="button button-ghost button-large" href={sectionPath(locale,"guides")}>{page.all}</Link>
               </div>
             </div>
             <EditorialPhoto photo={editorialPhotos.berlin} locale={locale} aboveFold />

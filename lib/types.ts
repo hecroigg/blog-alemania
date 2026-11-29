@@ -33,6 +33,7 @@ export type Category = {
 export type EditorialTableData = { caption: string; columns: string[]; rows: string[][] };
 
 export type ContentBlock = {
+  id?: string;
   heading: string;
   paragraphs: string[];
   table?: EditorialTableData;

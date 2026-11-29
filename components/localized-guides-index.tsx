@@ -52,7 +52,6 @@ export function LocalizedGuidesIndex({ locale }: { locale: Locale }) {
         <Breadcrumbs items={[{ label: ui.home, href: "/" + locale }, { label: ui.guides }]}/>
         <div className="photo-layout">
           <div className="page-hero-copy">
-            <span className="eyebrow">{ui.library}</span>
             <h1>{ui.libraryTitle}</h1><p>{ui.libraryIntro}</p>
           </div>
           <EditorialPhoto photo={editorialPhotos.documents} locale={locale} aboveFold />

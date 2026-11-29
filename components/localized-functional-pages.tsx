@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Icon } from "@/components/icon";
 import { JsonLd } from "@/components/json-ld";
 import { RelatedResources } from "@/components/related-resources";
+import { MovingBudgetCalculator } from "@/components/moving-budget-calculator";
+import { MovingBudgetExamples } from "@/components/moving-budget-examples";
 import { DepositRuleChecker } from "@/components/deposit-rule-checker";
 import { translateTree } from "@/lib/localized-tree";
 import { type SiteLocale, type ToolId, type OtherPageId, toolIds, toolUrl, sectionPath, otherUrl } from "@/lib/locale-paths";
@@ -33,6 +35,11 @@ import OldExplorer from "@/app/explore-germany/page";
 
 type Phrase = { title: string; description: string };
 const labels: Record<ToolId, Record<SiteLocale, Phrase>> = {
+  "moving-budget": {
+    en: { title: "Moving to Germany budget calculator", description: "How much should you save before moving to Germany? Calculate rent, deposit instalments, temporary housing and expenses until your first payday." },
+    es: { title: "Calculadora de presupuesto para mudarte a Alemania", description: "Calcula cuánto dinero necesitas hasta tu primera nómina en Alemania. Incluye alquiler, fianza a plazos, alojamiento temporal y gastos de llegada." },
+    de: { title: "Umzug nach Deutschland: Kostenrechner", description: "Berechne, wie viel Geld du bis zum ersten Gehalt brauchst. Mit Warmmiete, Kautionsraten, Übergangsunterkunft und Startkosten." },
+  },
   "anmeldung-finder": {
     en: { title: "Anmeldung by city", description: "Official city-by-city registration routes, documents and online eligibility." },
     es: { title: "Buscador de Anmeldung por ciudad", description: "Encuentra la oficina, los documentos y el procedimiento de empadronamiento aplicable en cada ciudad." },
@@ -136,6 +143,7 @@ export function LocalizedToolsIndex({locale}:{locale:SiteLocale}) {
 }
 
 const toolTopics: Record<ToolId, string> = {
+  "moving-budget": "moving-to-germany",
   "anmeldung-finder": "bureaucracy",
   "cost-of-living": "money",
   "compare-cities": "transport",
@@ -149,8 +157,22 @@ const toolTopics: Record<ToolId, string> = {
 };
 
 export async function LocalizedToolPage({locale,id,query}:{locale:SiteLocale;id:ToolId;query?:{city?:string}}) {
+  const meta=labels[id][locale];
+  const c=common[locale];
   let tree: React.ReactNode;
   switch(id) {
+    case "moving-budget":
+      tree = <>
+        <section className="page-hero"><div className="shell">
+          <Breadcrumbs items={[{label:c.home,href:"/"+locale},{label:c.tools,href:sectionPath(locale,"tools")},{label:meta.title}]} />
+          <h1>{meta.title}</h1><p>{meta.description}</p>
+        </div></section>
+        <div className="section shell">
+          <MovingBudgetCalculator locale={locale} />
+          <MovingBudgetExamples locale={locale} />
+        </div>
+      </>;
+      break;
     case "anmeldung-finder": tree=await OldAnmeldung({searchParams:Promise.resolve(query||{})}); break;
     case "cost-of-living": tree=OldCosts(); break;
     case "compare-cities": tree=OldCompare(); break;
@@ -164,10 +186,9 @@ export async function LocalizedToolPage({locale,id,query}:{locale:SiteLocale;id:
     default: notFound();
   }
   const url=absoluteUrl(toolUrl(locale,id));
-  const meta=labels[id][locale];
   return <div lang={locale} data-no-translate>
     {id==="rental-deposit" && <section className="page-hero"><div className="shell"><h1>{meta.title}</h1><p>{meta.description}</p></div></section>}
-    {translateTree(tree,locale)}
+    {id === "moving-budget" ? tree : translateTree(tree,locale)}
     {id === "salary-calculator" && <SalaryComparison locale={locale} />}
     <div className="shell">
       <RelatedResources locale={locale} category={toolTopics[id]} currentPath={toolUrl(locale,id)} photo={editorialPhotos[toolPhotos[id]]}/>
