@@ -107,6 +107,7 @@ export const hubPhotos = {
 } satisfies Record<HubId, PhotoId>;
 
 export const toolPhotos = {
+  "moving-budget": "moving",
   "anmeldung-finder": "registration",
   "cost-of-living": "grocery",
   "compare-cities": "frankfurt",

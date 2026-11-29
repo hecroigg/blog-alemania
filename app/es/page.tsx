@@ -4,6 +4,7 @@ import { EditorialPhoto } from "@/components/editorial-photo";
 import { JsonLd } from "@/components/json-ld";
 import { Icon } from "@/components/icon";
 import { editorialPhotos } from "@/lib/content/editorial-photos";
+import { localizedGeneralPath } from "@/lib/content/localized-general-guides";
 import { exactGuidePath } from "@/lib/exact-guide-routes";
 import type { ExactGuideKey } from "@/lib/exact-guide-slugs";
 import { absoluteUrl } from "@/lib/site";
@@ -12,7 +13,7 @@ import { sectionPath, toolUrl } from "@/lib/locale-paths";
 
 export const metadata: Metadata = {
   title: "Vivir y trabajar en Alemania: guía práctica en español",
-  description: "Guías en español para instalarte en Alemania: Anmeldung, trabajo, seguros, alquiler y transporte. Pasos claros, herramientas y fuentes oficiales.",
+  description: "Organiza tu mudanza a Alemania, calcula cuánto ahorrar y consulta cómo hacer el Anmeldung, encontrar trabajo y alquilar vivienda. Guías en español con fuentes oficiales.",
   alternates: { canonical: absoluteUrl("/es"), languages: localizedHomeAlternates },
   robots: { index: true, follow: true },
   openGraph: {
@@ -76,13 +77,12 @@ export default function SpanishHome() {
               <span className="eyebrow">GermanyBase · en español</span>
               <h1>Vivir y trabajar en Alemania, paso a paso</h1>
               <p>
-                Información práctica para organizar tu llegada, entender los trámites
-                y tomar decisiones sobre trabajo y vivienda. Sin consejos genéricos:
-                empieza por el problema que quieres resolver.
+                Calcula cuánto necesitas para mudarte, averigua qué trámites te esperan y
+                encuentra guías en español sobre alquiler, empleo y seguro médico.
               </p>
               <div className="hero-actions">
-                <Link className="button button-primary button-large" href="#tramites">
-                  Empieza por los trámites <Icon name="arrow" />
+                <Link className="button button-primary button-large" href={toolUrl("es", "moving-budget")}>
+                  Calcula tu presupuesto <Icon name="arrow" />
                 </Link>
                 <Link className="button button-secondary button-large" href={sectionPath("es","guides")}>
                   Ver todas las guías
@@ -96,21 +96,25 @@ export default function SpanishHome() {
 
       <section className="section shell section-compact" aria-labelledby="como-empezar">
         <div className="section-heading">
-          <div>
-            <span className="eyebrow">Empieza por tu situación</span>
-            <h2 id="como-empezar">Una guía, no cien búsquedas dispersas</h2>
-          </div>
-          <p>
-            Si todavía estás planificando la mudanza, identifica qué documentación y
-            cobertura necesitas. Si ya estás en Alemania, comienza por el trámite
-            o contrato que tienes delante.
-          </p>
+          <h2 id="como-empezar">Si estás preparando tu llegada a Alemania</h2>
         </div>
-        <ol className="priority-list">
-          <li>Elige uno de los temas que aparecen a continuación.</li>
-          <li>Consulta la guía y sus enlaces al organismo responsable.</li>
-          <li>Confirma los requisitos aplicables a tu ciudad, fecha y situación antes de actuar.</li>
-        </ol>
+        <div className="action-card-grid">
+          <Link className="action-card" href={localizedGeneralPath("es", "moving-to-germany")!}>
+            <strong>¿Cuánto cuesta mudarse a Alemania?</strong>
+            <small>Compara el presupuesto de una habitación compartida y un piso propio.</small>
+            <Icon name="arrow" />
+          </Link>
+          <Link className="action-card" href={localizedGeneralPath("es", "jobs-without-german")!}>
+            <strong>Trabajar en Alemania sin hablar alemán</strong>
+            <small>Busca por puesto e idioma y comprueba qué nivel pide la empresa.</small>
+            <Icon name="arrow" />
+          </Link>
+          <Link className="action-card" href={toolUrl("es", "first-30-days")}>
+            <strong>Organiza tus primeros 30 días</strong>
+            <small>Apunta qué trámites tienes pendientes y guarda tu progreso en este navegador.</small>
+            <Icon name="arrow" />
+          </Link>
+        </div>
       </section>
 
       {clusters.map((cluster) => (
@@ -191,7 +195,7 @@ export default function SpanishHome() {
           </a>
         </div>
         <div className="center-action">
-          <Link className="button button-primary button-large" href="/es/guides">
+          <Link className="button button-primary button-large" href={sectionPath("es", "guides")}>
             Explorar todas las guías en español <Icon name="arrow" />
           </Link>
         </div>

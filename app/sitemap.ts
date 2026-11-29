@@ -7,9 +7,11 @@ import { exactGuidePath } from "@/lib/exact-guide-routes";
 import { getLocalizedPracticalGuide, practicalGuidePath, practicalGuideSlugs, type PracticalGuideKey } from "@/lib/content/guides/practical-systems-localized";
 import {
   locales, hubIds, hubUrl, cityUrl, sectionPath, toolIds, toolUrl,
-  otherPages, otherUrl, type SiteLocale, type OtherPageId,
+  otherPages, otherUrl, type SiteLocale, type OtherPageId, type ToolId,
 } from "@/lib/locale-paths";
 import { absoluteUrl } from "@/lib/site";
+
+const toolUpdated: Partial<Record<ToolId, string>> = { "moving-budget": "2026-11-29", "salary-calculator": "2026-11-27" };
 
 const alternates = (path: (lang: SiteLocale) => string) => {
   const values = Object.fromEntries(locales.map((lang) => [lang, absoluteUrl(path(lang))]));
@@ -26,12 +28,12 @@ const record = (url: string, date: string, priority: number, localized: (lang: S
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...locales.map((lang) => record("/" + lang, "2026-11-17", 1, (x) => "/" + x)),
+    ...locales.map((lang) => record("/" + lang, "2026-11-29", 1, (x) => "/" + x)),
     ...hubIds.flatMap((id) => locales.map((lang) =>
-      record(hubUrl(lang, id)!, "2026-11-17", .7, (x) => hubUrl(x, id)!)
+      record(hubUrl(lang, id)!, id === "editorial-policy" ? "2026-11-29" : "2026-11-17", .7, (x) => hubUrl(x, id)!)
     )),
     ...locales.map((lang) =>
-      record(sectionPath(lang, "guides"), "2026-11-17", .9, (x) => sectionPath(x, "guides"))
+      record(sectionPath(lang, "guides"), "2026-11-29", .9, (x) => sectionPath(x, "guides"))
     ),
     ...generalEnglishGuides.flatMap((guide) => locales.map((lang) =>
       record(localizedGeneralPath(lang, guide.slug)!, localizedGeneralGuide(guide, lang).updated, guide.featured ? .9 : .8, (x) => localizedGeneralPath(x,guide.slug)!)
@@ -49,10 +51,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       record(cityUrl(lang, city.slug)!, city.updated || "2026-09-23", city.featured ? .8 : .7, (x) => cityUrl(x,city.slug)!)
     )),
     ...locales.map((lang) =>
-      record(sectionPath(lang, "tools"), "2026-11-17", .8, (x) => sectionPath(x, "tools"))
+      record(sectionPath(lang, "tools"), "2026-11-29", .8, (x) => sectionPath(x, "tools"))
     ),
     ...toolIds.flatMap((id) => locales.map((lang) =>
-      record(toolUrl(lang,id), id === "salary-calculator" ? "2026-11-27" : "2026-11-17", .85, (x) => toolUrl(x,id))
+      record(toolUrl(lang,id), toolUpdated[id] ?? "2026-11-17", .85, (x) => toolUrl(x,id))
     )),
     ...(Object.keys(otherPages) as OtherPageId[]).flatMap((id) => locales.map((lang) =>
       record(otherUrl(lang,id), "2026-11-17", .7, (x) => otherUrl(x,id))

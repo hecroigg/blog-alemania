@@ -16,7 +16,7 @@ import {
   localizedGeneralPath, type EditorialLocale,
 } from "@/lib/content/localized-general-guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { sectionPath } from "@/lib/locale-paths";
+import { hubUrl, sectionPath } from "@/lib/locale-paths";
 
 export { generalGuideStaticParams };
 
@@ -58,7 +58,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
       return target ? { path, title: localizedGeneralGuide(target, locale).title } : null;
     })
     .filter((item): item is { path: string; title: string } => item !== null);
-  const budgetMode = original.slug === "moving-to-germany" ? "move" : original.slug === "cities-germany-1800-euros" ? "city" : null;
+  const hasCityBudget = original.slug === "cities-germany-1800-euros";
   const budgetLabel = { es: "Calculadora de presupuesto", en: "Budget calculator", de: "Budgetrechner" }[locale];
   const relatedHeading = { en: "Continue reading", es: "Sigue leyendo", de: "Weiterlesen" }[locale];
   const articleSchema = {
@@ -66,7 +66,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
     headline: guide.title, description: guide.description,
     dateModified: guide.updated,
     mainEntityOfPage: canonical, image: absoluteUrl(photo.src), inLanguage: locale,
-    author: { "@type": "Organization", name: "GermanyBase Editorial", url: absoluteUrl("/about") },
+    author: { "@type": "Organization", name: "GermanyBase Editorial", url: absoluteUrl(hubUrl(locale, "about")!) },
     publisher: { "@type": "Organization", name: siteConfig.name },
     citation: guide.sources.map((source) => source.url),
   };
@@ -87,7 +87,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
               <div className="article-meta">
                 <span><Icon name="clock" size={16} /> {guide.readingMinutes} {copy.read}</span>
                 <span><Icon name="check" size={16} /> {copy.updated}: <time dateTime={guide.updated}>{new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(guide.updated + "T12:00:00Z"))}</time></span>
-                <span>GermanyBase Editorial</span>
+                <Link href={hubUrl(locale, "about")!}>GermanyBase Editorial</Link>
               </div>
             </div>
             <EditorialPhoto photo={photo} locale={locale} aboveFold />
@@ -99,9 +99,9 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
           <strong>{copy.onPage}</strong>
           <ol>
             {guide.sections.map((section) =>
-              <li key={section.heading}><a href={"#" + headingId(section.heading)}>{section.heading}</a></li>
+              <li key={section.heading}><a href={"#" + (section.id ?? headingId(section.heading))}>{section.heading}</a></li>
             )}
-            {budgetMode && <li><a href={`#${budgetMode}-budget`}>{budgetLabel}</a></li>}
+            {hasCityBudget && <li><a href="#city-budget">{budgetLabel}</a></li>}
             <li><a href="#faqs">{copy.questions}</a></li>
             <li><a href="#sources">{copy.sources}</a></li>
           </ol>
@@ -115,7 +115,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
           </section>
           <AdSlot placement="article-intro" />
           {guide.sections.map((section, index) => (
-            <section className="article-section" id={headingId(section.heading)} key={section.heading}>
+            <section className="article-section" id={section.id ?? headingId(section.heading)} key={section.heading}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.table && <EditorialTable {...section.table} />}
@@ -132,7 +132,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
               {index === 1 && <AdSlot placement="article-body" />}
             </section>
           ))}
-          {budgetMode && <BudgetPlanner locale={locale} mode={budgetMode} />}
+          {hasCityBudget && <BudgetPlanner locale={locale} />}
           <section className="faq-section" id="faqs">
             <h2>{copy.questions}</h2>
             {guide.faqs.map((faq) =>
@@ -165,9 +165,10 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
           </nav>
         </div>
         <aside className="article-side">
-          <div className="source-stamp"><Icon name="shield" size={20} />
-            <strong>{copy.official}</strong><p>{guide.sources[0]?.note}</p>
-          </div>
+          {guide.sources.length > 0 && <a className="source-stamp" href="#sources">
+            <Icon name="shield" size={20} />
+            <strong>{copy.sources}</strong>
+          </a>}
           <AdSlot placement="sidebar" />
         </aside>
       </div>
