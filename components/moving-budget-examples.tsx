@@ -7,9 +7,9 @@ import { calculateMovingBudget, movingBudgetPresets } from "@/lib/moving-budget"
 const copy = {
   es: {
     heading: "Qué cambia si pagas dos alquileres antes de cobrar",
-    example: "En el ejemplo de piso propio, el alquiler con gastos es de 850 € y la fianza, de 1.950 €. Antes de la primera nómina vencen dos alquileres y dos cuotas de fianza. A eso se suman 840 € de gastos mensuales, 550 € de viaje y compras, y 400 € de alojamiento temporal.",
+    example: "En el ejemplo de piso propio, el alquiler con gastos es de 850 € y la fianza, de 1.950 €. Antes de la primera nómina vencen dos alquileres y dos cuotas de fianza. A eso se suman 840 € de comida, transporte y otras facturas de esos dos meses, 550 € de viaje y compras, y 400 € de alojamiento temporal.",
     result: (due: string, buffer: string, remainder: string) => `Necesitarías ${due} para esos pagos o ${buffer} con el colchón. Te quedaría una cuota de fianza de ${remainder} para después de cobrar.`,
-    methodology: "Para la fianza en tres cuotas, la calculadora imputa la primera al inicio del contrato y las siguientes a los dos alquileres posteriores. Usa el importe real de la fianza y comprueba aparte la Kaltmiete, que es el alquiler sin gastos y la base del límite legal.",
+    methodology: "Para la fianza en tres cuotas, la calculadora cuenta la primera al empezar el contrato y las otras dos junto con los dos alquileres siguientes. Usa el importe real de la fianza y comprueba aparte la Kaltmiete, que es el alquiler sin gastos y la base del límite legal.",
     law: "Consultar el § 551 del Código Civil alemán",
     guide: "Cómo comprobar la fianza de tu contrato",
   },

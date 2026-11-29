@@ -13,6 +13,10 @@ const supplemental: Record<string, { es: string; de: string }> = {
     es: "Publicamos en español, inglés y alemán. Explicamos los términos alemanes junto a los pasos que debes seguir e indicamos cuándo los requisitos cambian según la ciudad o tu situación.",
     de: "Wir veröffentlichen auf Spanisch, Englisch und Deutsch. Wir erklären deutsche Fachbegriffe anhand konkreter Schritte und weisen darauf hin, wenn Regeln oder Abläufe von der Stadt oder der persönlichen Situation abhängen.",
   },
+  "Start with the answer the reader came for. Show what to do next, explain unfamiliar terms in plain language, and give a worked example when the steps, dates or figures are easy to confuse.": {
+    es: "Empieza por responder la pregunta del lector. Explica qué puede hacer después y aclara los términos que quizá vea por primera vez. Si los pasos, las fechas o las cifras se pueden confundir, pon un ejemplo resuelto.",
+    de: "Beantworte zuerst die Frage, mit der Leserinnen und Leser auf die Seite kommen. Zeige, was sie als Nächstes tun können, und erkläre unbekannte Begriffe. Wenn Schritte, Termine oder Beträge leicht zu verwechseln sind, zeige ein konkretes Beispiel.",
+  },
   "Examples and calculators": {
     es: "Ejemplos y calculadoras",
     de: "Beispiele und Rechner",

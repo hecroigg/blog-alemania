@@ -1,14 +1,3 @@
-export const moveExamples = [
-  { coldRent: 400, rent: 550, setup: 350, reserve: 1100 },
-  { coldRent: 650, rent: 850, setup: 550, reserve: 1400 },
-];
-
-export function moveBudget(coldRent: number, rent: number, setup: number, reserve: number) {
-  const deposit = 3 * coldRent;
-  const base = rent + setup + reserve;
-  return { deposit, full: base + deposit, first: base + coldRent };
-}
-
 export const cityBudgetDefaults = { income: 1800, expenses: 600, reserve: 200 };
 export const cityRentExamples = [
   { city: "Leipzig", id: "leipzig", rent: 700 },
