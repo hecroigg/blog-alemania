@@ -12,7 +12,7 @@ import { MovingBudgetExamples } from "@/components/moving-budget-examples";
 import { DepositRuleChecker } from "@/components/deposit-rule-checker";
 import { translateTree } from "@/lib/localized-tree";
 import { type SiteLocale, type ToolId, type OtherPageId, toolIds, toolUrl, sectionPath, otherUrl } from "@/lib/locale-paths";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl, localizedAlternates, siteConfig } from "@/lib/site";
 
 import OldAnmeldung from "@/app/tools/anmeldung-finder/page";
 import OldCosts from "@/app/tools/cost-of-living/page";
@@ -103,7 +103,7 @@ export function toolsIndexMetadata(locale: SiteLocale): Metadata {
     title: c.heading, description: c.explanation,
     alternates: {
       canonical: absoluteUrl(sectionPath(locale, "tools")),
-      languages: Object.fromEntries((["en","es","de"] as const).map((lang) => [lang, absoluteUrl(sectionPath(lang,"tools"))])),
+      languages: localizedAlternates((lang) => sectionPath(lang, "tools")),
     },
     robots: { index: true, follow: true },
     openGraph: { title: c.heading, description: c.explanation, url: absoluteUrl(sectionPath(locale,"tools")), locale },
@@ -115,10 +115,7 @@ export function toolMetadata(locale: SiteLocale, tool: ToolId): Metadata {
     title: meta.title, description: meta.description,
     alternates: {
       canonical: absoluteUrl(toolUrl(locale, tool)),
-      languages: {
-        ...Object.fromEntries((["en","es","de"] as const).map((lang) => [lang, absoluteUrl(toolUrl(lang,tool))])),
-        "x-default": absoluteUrl(toolUrl("en",tool)),
-      },
+      languages: localizedAlternates((lang) => toolUrl(lang, tool)),
     },
     robots: { index: true, follow: true },
     openGraph: { title: meta.title, description: meta.description, url: absoluteUrl(toolUrl(locale, tool)), locale },
@@ -248,7 +245,7 @@ const otherMeta: Record<OtherPageId, Record<SiteLocale, Phrase>> = {
 export function otherMetadata(locale:SiteLocale,id:OtherPageId):Metadata{
   const page=otherMeta[id][locale];
   return {title:page.title,description:page.description,
-    alternates:{canonical:absoluteUrl(otherUrl(locale,id)),languages:Object.fromEntries((["en","es","de"]as const).map(lang=>[lang,absoluteUrl(otherUrl(lang,id))]))},
+    alternates:{canonical:absoluteUrl(otherUrl(locale,id)),languages:localizedAlternates((lang) => otherUrl(lang, id))},
     robots:{index:true,follow:true},openGraph:{title:page.title,description:page.description,locale,url:absoluteUrl(otherUrl(locale,id))},
   };
 }

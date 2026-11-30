@@ -14,7 +14,7 @@ import {
   getLocalizedPracticalGuide, practicalGuideKeyFromSlug, practicalGuidePath,
 } from "@/lib/content/guides/practical-systems-localized";
 import { exactGuideUi } from "@/lib/content/localized-exact-guides";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, localizedAlternates } from "@/lib/site";
 import { hubUrl, type HubId } from "@/lib/locale-paths";
 import { editorialPhotos, hubPhotos } from "@/lib/content/editorial-photos";
 import { allTrustPageSlugs, trustPageForLocale } from "@/lib/content/localized-trust";
@@ -23,7 +23,6 @@ import deCatalog from "@/lib/translations/de.json";
 
 const dictionaries = { es: esCatalog as Record<string, string>, de: deCatalog as Record<string, string> };
 const t = (locale: EditorialLocale, value: string) => locale === "en" ? value : dictionaries[locale][value] || value;
-const locales = ["en", "es", "de"] as const;
 
 export function localizedHubStaticParams() {
   return [...categories, ...audiences].map((item) => ({ slug: item.slug })).concat(allTrustPageSlugs().map((slug) => ({ slug })));
@@ -39,7 +38,7 @@ export function localizedHubMetadata(locale: EditorialLocale, slug: string): Met
     title, description,
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(locales.map((lang) => [lang, absoluteUrl(hubUrl(lang, slug)!)])),
+      languages: localizedAlternates((lang) => hubUrl(lang, slug)!),
     },
     robots: { index: true, follow: true },
     openGraph: { title, description, url, locale },

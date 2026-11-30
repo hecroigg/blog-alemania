@@ -9,17 +9,13 @@ import {
   locales, hubIds, hubUrl, cityUrl, sectionPath, toolIds, toolUrl,
   otherPages, otherUrl, type SiteLocale, type OtherPageId, type ToolId,
 } from "@/lib/locale-paths";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, localizedAlternates } from "@/lib/site";
 
 const toolUpdated: Partial<Record<ToolId, string>> = { "moving-budget": "2026-11-29", "salary-calculator": "2026-11-27" };
 
-const alternates = (path: (lang: SiteLocale) => string) => {
-  const values = Object.fromEntries(locales.map((lang) => [lang, absoluteUrl(path(lang))]));
-  return { ...values, "x-default": values.en as string };
-};
 const record = (url: string, date: string, priority: number, localized: (lang: SiteLocale) => string): MetadataRoute.Sitemap[number] => ({
   url: absoluteUrl(url), lastModified: new Date(date),
-  changeFrequency: "monthly", priority, alternates: { languages: alternates(localized) },
+  changeFrequency: "monthly", priority, alternates: { languages: localizedAlternates(localized) },
 });
 
 /**

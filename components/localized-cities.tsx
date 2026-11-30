@@ -11,7 +11,7 @@ import { cityMap, cities } from "@/lib/content/cities";
 import { getLocalizedCity } from "@/lib/content/city-registration-i18n";
 import { christmasMarkets } from "@/lib/content/guides/christmas-markets";
 import type { EditorialLocale } from "@/lib/content/localized-general-guides";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, localizedAlternates } from "@/lib/site";
 import { cityFromSlug, cityUrl, guideUrl, sectionPath } from "@/lib/locale-paths";
 
 const cityPhotos: Partial<Record<string, Photo>> = editorialPhotos;
@@ -45,22 +45,19 @@ const i18n = {
 } as const;
 const locales = ["en", "es", "de"] as const;
 export function cityStaticParams(locale: EditorialLocale) { return cities.map((city) => ({ slug: cityUrl(locale, city.slug)!.split("/").at(-1)! })); }
-const languageLinks = (pathSuffix: string) => Object.fromEntries(
-  locales.map((lang) => [lang, absoluteUrl(pathSuffix ? cityUrl(lang, pathSuffix.slice(1))! : sectionPath(lang, "cities"))])
-);
-
 export function citiesIndexMetadata(locale: EditorialLocale): Metadata {
   const c = i18n[locale];
   return {
     title: c.heading, description: c.intro,
-    alternates: { canonical: absoluteUrl(sectionPath(locale, "cities")), languages: languageLinks("") },
+    alternates: { canonical: absoluteUrl(sectionPath(locale, "cities")), languages: localizedAlternates((lang) => sectionPath(lang, "cities")) },
     robots: { index: true, follow: true },
     openGraph: { title: c.heading, description: c.intro, locale },
   };
 }
 
 export function cityDetailMetadata(locale: EditorialLocale, slug: string): Metadata {
-  const raw = cityMap.get(cityFromSlug(locale, slug) || slug);
+  const cityId = cityFromSlug(locale, slug);
+  const raw = cityId && cityMap.get(cityId);
   if (!raw) return {};
   const city = getLocalizedCity(raw, locale);
   const title = i18n[locale].living + " " + city.name;
@@ -68,7 +65,7 @@ export function cityDetailMetadata(locale: EditorialLocale, slug: string): Metad
   const photo = cityPhotos[city.slug];
   return {
     title, description: city.description,
-    alternates: { canonical, languages: languageLinks("/" + city.slug) },
+    alternates: { canonical, languages: localizedAlternates((lang) => cityUrl(lang, city.slug)!) },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article", title, description: city.description, url: canonical, locale,
@@ -104,7 +101,8 @@ const headingId = (value: string) => value.toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export function LocalizedCityPage({ locale, slug }: { locale: EditorialLocale; slug: string }) {
-  const source = cityMap.get(cityFromSlug(locale, slug) || slug);
+  const cityId = cityFromSlug(locale, slug);
+  const source = cityId && cityMap.get(cityId);
   if (!source) notFound();
   const city = getLocalizedCity(source, locale);
   const c = i18n[locale];
@@ -166,7 +164,7 @@ export function LocalizedCityPage({ locale, slug }: { locale: EditorialLocale; s
       <aside className="sidebar-card">
         <h2>{c.tools}</h2>
         <Link href={sectionPath(locale, "cities")}>{c.compare} <Icon name="arrow" /></Link>
-        <Link href={"/" + locale + "/guides"}>{c.cost} <Icon name="arrow" /></Link>
+        <Link href={sectionPath(locale, "guides")}>{c.cost} <Icon name="arrow" /></Link>
       </aside>
     </div>
     <JsonLd data={{

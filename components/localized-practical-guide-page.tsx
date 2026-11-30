@@ -18,7 +18,7 @@ import {
 } from "@/lib/content/guides/practical-systems-localized";
 import { localeLabels, searchLocales } from "@/lib/platform-data";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { sectionPath } from "@/lib/locale-paths";
+import { hubUrl, sectionPath } from "@/lib/locale-paths";
 
 type SearchLocale = "en"|"es"|"de"|"fr";
 const toId=(value:string)=>value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
@@ -52,7 +52,9 @@ export function LocalizedPracticalGuidePage({locale,slug}:{locale:SearchLocale;s
   const t=ui[locale];
   const canonical=absoluteUrl(practicalGuidePath(locale,key));
   const photo = editorialPhotos[practicalGuidePhotos[key]];
-  const articleSchema={"@context":"https://schema.org","@type":"Article",headline:guide.title,description:guide.description,dateModified:guide.updated,inLanguage:locale,author:{"@type":"Organization",name:"GermanyBase Editorial",url:absoluteUrl("/about")},publisher:{"@type":"Organization",name:siteConfig.name},mainEntityOfPage:canonical,image:absoluteUrl(photo.src),citation:guide.sources.map(source=>source.url)};
+  const editorialLocale = locale === "fr" ? "en" : locale;
+  const authorPath = hubUrl(editorialLocale, "about")!;
+  const articleSchema={"@context":"https://schema.org","@type":"Article",headline:guide.title,description:guide.description,dateModified:guide.updated,inLanguage:locale,author:{"@type":"Organization",name:"GermanyBase Editorial",url:absoluteUrl(authorPath)},publisher:{"@type":"Organization",name:siteConfig.name},mainEntityOfPage:canonical,image:absoluteUrl(photo.src),citation:guide.sources.map(source=>source.url)};
   return <article lang={locale}>
     <header className="article-hero"><div className="shell">
       <Breadcrumbs items={[{label:t.home,href:"/"+locale},{label:t.guides,href:sectionPath(locale==="fr"?"en":locale,"guides")},{label:guide.title}]}/>
@@ -61,7 +63,7 @@ export function LocalizedPracticalGuidePage({locale,slug}:{locale:SearchLocale;s
           <span className="eyebrow">{guide.eyebrow}</span>
           <h1>{guide.title}</h1>
           <p className="article-summary">{guide.summary}</p>
-          <div className="article-meta"><span><Icon name="clock" size={16}/> {guide.readingMinutes} {t.read}</span><span><Icon name="check" size={16}/> {t.updated}: <time dateTime={guide.updated}>{new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(`${guide.updated}T12:00:00Z`))}</time></span><span>{t.reviewed} <Link href="/about">GermanyBase Editorial</Link></span></div>
+          <div className="article-meta"><span><Icon name="clock" size={16}/> {guide.readingMinutes} {t.read}</span><span><Icon name="check" size={16}/> {t.updated}: <time dateTime={guide.updated}>{new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(`${guide.updated}T12:00:00Z`))}</time></span><span>{t.reviewed} <Link href={authorPath}>GermanyBase Editorial</Link></span></div>
         </div>
         <EditorialPhoto photo={photo} locale={locale} aboveFold />
       </div>
@@ -70,7 +72,7 @@ export function LocalizedPracticalGuidePage({locale,slug}:{locale:SearchLocale;s
       <nav className="toc" aria-label={t.onPage}><strong>{t.onPage}</strong><ol>{guide.sections.map(section=><li key={section.heading}><a href={`#${toId(section.heading)}`}>{section.heading}</a></li>)}<li><a href="#faqs">{t.questions}</a></li><li><a href="#sources">{t.sources}</a></li></ol></nav>
       <div className="article-body">
         <section className="key-takeaways"><h2>{t.first}</h2><ul>{guide.takeaways.map(item=><li key={item}><Icon name="check" size={17}/><span>{item}</span></li>)}</ul></section>
-        <aside className="editorial-note"><div className="editorial-note-head"><span>{t.note}</span><small>{t.updated}: {new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(`${guide.updated}T12:00:00Z`))} · {guide.sources.length} {t.sources.toLowerCase()}</small></div><p>{t.method}</p><p className="editorial-note-method"><Link href="/how-we-research">{t.reviewed} GermanyBase Editorial</Link></p></aside>
+        <aside className="editorial-note"><div className="editorial-note-head"><span>{t.note}</span><small>{t.updated}: {new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(`${guide.updated}T12:00:00Z`))} · {guide.sources.length} {t.sources.toLowerCase()}</small></div><p>{t.method}</p><p className="editorial-note-method"><Link href={hubUrl(editorialLocale, "how-we-research")!}>{t.reviewed} GermanyBase Editorial</Link></p></aside>
         <AdSlot placement="article-intro"/>
         {guide.sections.map((section,index)=><section className="article-section" id={toId(section.heading)} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(p=><p key={p}>{p}</p>)}{section.table&&<EditorialTable {...section.table}/>}{section.bullets&&<ul>{section.bullets.map(b=><li key={b}>{b}</li>)}</ul>}{section.resources&&<div className="resource-grid">{section.resources.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}><span><strong data-no-translate>{resource.label}</strong><small>{locale === "en" ? resource.note : t.officialNote}</small></span><Icon name="external" size={17}/></a>)}</div>}{section.callout&&<aside className={`callout callout-${section.callout.tone||"note"}`}><strong>{section.callout.title}</strong><p>{section.callout.text}</p></aside>}{index===1&&<AdSlot placement="article-body"/>}</section>)}
         <section className="faq-section" id="faqs"><h2>{t.questions}</h2>{guide.faqs.map(faq=><details className="faq-item" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>

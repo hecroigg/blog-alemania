@@ -16,6 +16,7 @@ import {
   localizedGeneralPath, type EditorialLocale,
 } from "@/lib/content/localized-general-guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { localizedInternalHref } from "@/lib/localized-tree";
 import { hubUrl, sectionPath } from "@/lib/locale-paths";
 
 export { generalGuideStaticParams };
@@ -121,7 +122,7 @@ export function LocalizedGeneralGuidePage({ locale, slug }: { locale: EditorialL
               {section.table && <EditorialTable {...section.table} />}
               {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
               {section.resources && <div className="resource-grid">{section.resources.map((resource) =>
-                <a href={resource.url} key={resource.url} target={resource.url.startsWith("/") ? undefined : "_blank"} rel={resource.url.startsWith("/") ? undefined : "noopener noreferrer"}>
+                <a href={localizedInternalHref(resource.url, locale)} key={resource.url} target={resource.url.startsWith("/") ? undefined : "_blank"} rel={resource.url.startsWith("/") ? undefined : "noopener noreferrer"}>
                   <span><strong>{resource.label}</strong><small>{resource.note}</small></span>
                   <Icon name="external" size={17} />
                 </a>

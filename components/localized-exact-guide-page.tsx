@@ -14,7 +14,7 @@ import { exactGuideSlugs, type ExactGuideKey } from "@/lib/content/exact-guides"
 import { exactGuidePath, findExactGuideRoute } from "@/lib/exact-guide-routes";
 import { isSearchLocale, localeLabels, searchLocales, type Locale } from "@/lib/platform-data";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { sectionPath } from "@/lib/locale-paths";
+import { hubUrl, sectionPath } from "@/lib/locale-paths";
 
 const stripCrawlerSuffix = (slug: string) => slug.split(":")[0];
 const toId = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -60,7 +60,8 @@ export function LocalizedExactGuidePage({ locale, slug }: { locale: Locale; slug
   const ui = exactGuideUi[locale];
   const canonical = absoluteUrl(exactGuidePath(locale, match.key));
   const photo = editorialPhotos[exactGuidePhotos[match.key]];
-  const articleSchema = { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, dateModified: guide.updated, inLanguage: locale, author: { "@type": "Organization", name: "GermanyBase Editorial", url: absoluteUrl("/about") }, publisher: { "@type": "Organization", name: siteConfig.name }, mainEntityOfPage: canonical, image: absoluteUrl(photo.src), citation: guide.sources.map((source) => source.url) };
+  const authorPath = hubUrl(searchLocales.find((language) => language === locale) ?? "en", "about")!;
+  const articleSchema = { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, dateModified: guide.updated, inLanguage: locale, author: { "@type": "Organization", name: "GermanyBase Editorial", url: absoluteUrl(authorPath) }, publisher: { "@type": "Organization", name: siteConfig.name }, mainEntityOfPage: canonical, image: absoluteUrl(photo.src), citation: guide.sources.map((source) => source.url) };
   return <article lang={locale}>
     <header className="article-hero"><div className="shell">
       <Breadcrumbs items={[{ label: ui.home, href: "/" + locale }, { label: ui.guides, href: locale === "en" || locale === "es" || locale === "de" ? sectionPath(locale, "guides") : `/${locale}/guides` }, { label: guide.title }]}/>
@@ -72,7 +73,7 @@ export function LocalizedExactGuidePage({ locale, slug }: { locale: Locale; slug
           <div className="article-meta">
             <span><Icon name="clock" size={16}/> {guide.readingMinutes} {ui.read}</span>
             <span><Icon name="check" size={16}/> {ui.updated}: <time dateTime={guide.updated}>{new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${guide.updated}T12:00:00Z`))}</time></span>
-            <span><Link href="/about">GermanyBase Editorial</Link></span>
+            <span><Link href={authorPath}>GermanyBase Editorial</Link></span>
           </div>
         </div>
         <EditorialPhoto photo={photo} locale={locale} aboveFold />

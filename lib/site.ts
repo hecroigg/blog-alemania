@@ -1,3 +1,5 @@
+import { locales, type SiteLocale } from "@/lib/locale-paths";
+
 export const siteConfig = {
   name: "GermanyBase",
   shortName: "GB",
@@ -30,4 +32,9 @@ export const siteConfig = {
 
 export function absoluteUrl(path = "") {
   return new URL(path, siteConfig.url).toString();
+}
+
+export function localizedAlternates(path: (locale: SiteLocale) => string) {
+  const languages = Object.fromEntries(locales.map((locale) => [locale, absoluteUrl(path(locale))]));
+  return { ...languages, "x-default": languages.en };
 }

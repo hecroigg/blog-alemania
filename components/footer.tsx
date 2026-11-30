@@ -48,7 +48,7 @@ export function Footer() {
   const copy = pages[locale];
   const prefix = "/" + locale;
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-no-translate>
       <div className="shell footer-grid">
         <div className="footer-brand">
           <Link href={prefix} className="brand">
@@ -65,11 +65,11 @@ export function Footer() {
         </div>
         <div>
           <h2>{copy.people}</h2>
-          {audienceSlugs.map((slug, index) => <Link href={prefix + "/" + slug} key={slug}>{copy.audience[index]}</Link>)}
+          {audienceSlugs.map((slug, index) => <Link href={hubUrl(locale, slug)!} key={slug}>{copy.audience[index]}</Link>)}
         </div>
         <div>
           <h2>{copy.trust}</h2>
-          {legalSlugs.map((slug, index) => <Link href={prefix + "/" + slug} key={slug}>{copy.legal[index]}</Link>)}
+          {legalSlugs.map((slug, index) => <Link href={hubUrl(locale, slug)!} key={slug}>{copy.legal[index]}</Link>)}
         </div>
       </div>
       <div className="shell footer-bottom">
