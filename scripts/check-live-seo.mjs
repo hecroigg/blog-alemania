@@ -33,6 +33,10 @@ const samples = [
   "/de/staedte/berlin",
   "/en/cities/munich",
   "/es/trabajo",
+  "/es/tramites",
+  "/es/mudarse-a-alemania",
+  "/es/como-investigamos",
+  "/es/ciudades",
   "/de/arbeit",
   "/en/guides",
   "/es/guias",
@@ -101,6 +105,13 @@ for (const path of samples) {
   }
 
   const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((match) => attributes(match[0]).href);
+  const resourceLinks = {
+    "/es/tramites": "/es/organismos-oficiales",
+    "/es/mudarse-a-alemania": "/es/visados-y-residencia",
+    "/es/como-investigamos": "/es/estado-datos",
+    "/es/ciudades": "/es/explorar-alemania",
+  };
+  if (resourceLinks[path]) assert.ok(anchors.includes(resourceLinks[path]), "Missing contextual link from " + path);
   const obsoleteLinks = [
     "/about", "/how-we-research", "/es/about", "/de/about", "/es/guides", "/de/guides",
     "/es/privacy-policy", "/de/privacy-policy", "/tools/cost-of-living", "/tools/rental-scam-checker",

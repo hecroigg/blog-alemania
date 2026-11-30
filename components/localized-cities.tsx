@@ -12,7 +12,7 @@ import { getLocalizedCity } from "@/lib/content/city-registration-i18n";
 import { christmasMarkets } from "@/lib/content/guides/christmas-markets";
 import type { EditorialLocale } from "@/lib/content/localized-general-guides";
 import { absoluteUrl, localizedAlternates } from "@/lib/site";
-import { cityFromSlug, cityUrl, guideUrl, sectionPath } from "@/lib/locale-paths";
+import { cityFromSlug, cityUrl, guideUrl, otherUrl, sectionPath } from "@/lib/locale-paths";
 
 const cityPhotos: Partial<Record<string, Photo>> = editorialPhotos;
 const christmasMarketCities = new Set(["mannheim", "heidelberg", "frankfurt"]);
@@ -76,6 +76,11 @@ export function cityDetailMetadata(locale: EditorialLocale, slug: string): Metad
 
 export function LocalizedCitiesIndex({ locale }: { locale: EditorialLocale }) {
   const c = i18n[locale];
+  const explorerLabel = {
+    en: "Explore cities by federal state",
+    es: "Explora las ciudades por estado federado",
+    de: "Städte nach Bundesland entdecken",
+  }[locale];
   return <div lang={locale} data-no-translate>
     <section className="page-hero"><div className="shell">
       <Breadcrumbs items={[{ label: c.home, href: "/" + locale }, { label: c.cities }]}/>
@@ -85,6 +90,7 @@ export function LocalizedCitiesIndex({ locale }: { locale: EditorialLocale }) {
       </div><EditorialPhoto photo={editorialPhotos.heidelberg} locale={locale} aboveFold /></div>
     </div></section>
     <section className="section shell">
+      <p><Link className="text-link" href={otherUrl(locale, "explore-germany")}>{explorerLabel}</Link></p>
       <div className="action-card-grid">
       {cities.map((raw) => {
         const city = getLocalizedCity(raw, locale);
