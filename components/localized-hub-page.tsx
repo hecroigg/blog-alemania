@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -14,8 +15,8 @@ import {
   getLocalizedPracticalGuide, practicalGuideKeyFromSlug, practicalGuidePath,
 } from "@/lib/content/guides/practical-systems-localized";
 import { exactGuideUi } from "@/lib/content/localized-exact-guides";
-import { absoluteUrl } from "@/lib/site";
-import { hubUrl, type HubId } from "@/lib/locale-paths";
+import { absoluteUrl, localizedAlternates } from "@/lib/site";
+import { hubUrl, otherUrl, type HubId, type OtherPageId } from "@/lib/locale-paths";
 import { editorialPhotos, hubPhotos } from "@/lib/content/editorial-photos";
 import { allTrustPageSlugs, trustPageForLocale } from "@/lib/content/localized-trust";
 import esCatalog from "@/lib/translations/es.json";
@@ -23,7 +24,6 @@ import deCatalog from "@/lib/translations/de.json";
 
 const dictionaries = { es: esCatalog as Record<string, string>, de: deCatalog as Record<string, string> };
 const t = (locale: EditorialLocale, value: string) => locale === "en" ? value : dictionaries[locale][value] || value;
-const locales = ["en", "es", "de"] as const;
 
 export function localizedHubStaticParams() {
   return [...categories, ...audiences].map((item) => ({ slug: item.slug })).concat(allTrustPageSlugs().map((slug) => ({ slug })));
@@ -39,12 +39,18 @@ export function localizedHubMetadata(locale: EditorialLocale, slug: string): Met
     title, description,
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(locales.map((lang) => [lang, absoluteUrl(hubUrl(lang, slug)!)])),
+      languages: localizedAlternates((lang) => hubUrl(lang, slug)!),
     },
     robots: { index: true, follow: true },
     openGraph: { title, description, url, locale },
   };
 }
+
+const relatedPages: Partial<Record<HubId, { page: OtherPageId; label: Record<EditorialLocale, string> }>> = {
+  "moving-to-germany": { page: "visa", label: { en: "Check your visa and residence options", es: "Consulta las opciones de visado y residencia", de: "Visum und Aufenthalt prüfen" } },
+  bureaucracy: { page: "authorities", label: { en: "Find the authority responsible for your paperwork", es: "Encuentra el organismo responsable de tu trámite", de: "Zuständige Behörde finden" } },
+  "how-we-research": { page: "data-status", label: { en: "See the sources and dates for our data", es: "Consulta las fuentes y fechas de nuestros datos", de: "Datenquellen und Aktualisierungsdaten ansehen" } },
+};
 
 export function LocalizedHubPage({ locale, slug }: { locale: EditorialLocale; slug: HubId }) {
   const c = categoryMap.get(slug);
@@ -52,6 +58,10 @@ export function LocalizedHubPage({ locale, slug }: { locale: EditorialLocale; sl
   const trust = trustPageForLocale(locale, slug);
   if (!c && !a && !trust) notFound();
   const ui = exactGuideUi[locale];
+  const relatedPage = relatedPages[slug];
+  const relatedLink = relatedPage && (
+    <Link className="text-link" href={otherUrl(locale, relatedPage.page)}>{relatedPage.label[locale]}</Link>
+  );
   const photo = editorialPhotos[hubPhotos[slug]];
   if (trust) return (
     <article className="shell trust-page" lang={locale} data-no-translate>
@@ -71,6 +81,7 @@ export function LocalizedHubPage({ locale, slug }: { locale: EditorialLocale; sl
           {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
         </section>
       )}
+      {relatedLink}
     </article>
   );
   const pageTitle = t(locale, c?.name || a!.name);
@@ -111,6 +122,7 @@ export function LocalizedHubPage({ locale, slug }: { locale: EditorialLocale; sl
     </div></section>
     <div className="shell content-grid">
       <div className="content-main">
+        {relatedLink && <p>{relatedLink}</p>}
         {a && <section className="section-compact"><h2>{stepsLabel}</h2><ol className="priority-list">
           {a.priorities.map((priority) => <li key={priority}>{t(locale, priority)}</li>)}
         </ol></section>}

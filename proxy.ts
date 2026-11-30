@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  type OtherPageId, otherPages, otherUrl, sectionPath, toolIds, toolUrl,
+  cityFromSlug, cityUrl, type OtherPageId, otherPages, otherUrl, sectionPath, sectionSlug, toolIds, toolUrl,
   type ToolId,
 } from "@/lib/locale-paths";
 
@@ -45,6 +45,11 @@ export function proxy(request: NextRequest) {
     // changed between languages. Do not blindly prefix the original slug here.
     if (parts.length === 2 && parts[1] === "guides") return redirect(sectionPath(lang, "guides"));
     if (parts.length === 2 && parts[1] === "cities") return redirect(sectionPath(lang, "cities"));
+    if (parts.length === 3 && parts[1] === sectionSlug(lang, "cities") && !cityFromSlug(lang, parts[2])) {
+      const city = cityFromSlug("en", parts[2]);
+      const destination = city && cityUrl(lang, city);
+      if (destination) return redirect(destination);
+    }
   }
 
   const requestedLanguage = parts[0];

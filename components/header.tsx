@@ -105,7 +105,7 @@ export function Header() {
                 <Link onClick={closeAll} href={homePath + "#" + localized.documentsId}>{localized.documents}</Link>
                 <Link onClick={closeAll} href={homePath + "#" + localized.workId}>{localized.work}</Link>
                 <Link onClick={closeAll} href={homePath + "#" + localized.lifeId}>{localized.life}</Link>
-                <Link onClick={closeAll} href={homePath + "/guides"}>{localized.guides}</Link>
+                <Link onClick={closeAll} href={sectionPath(locale, "guides")}>{localized.guides}</Link>
               </> : <>
                 <Link onClick={closeAll} href="/es" lang="es">Guías en español</Link>
                 <Link onClick={closeAll} href="/plan">{copy.plan}</Link>

@@ -26,12 +26,17 @@ const samples = [
   "/es/herramientas/presupuesto-mudanza",
   "/de/werkzeuge/umzugskosten-rechner",
   "/es/guias/mudarse-a-alemania",
+  "/es/guias/preguntas-frecuentes-mudarse-alemania",
   "/es/herramientas/calculadora-salario",
   "/de/werkzeuge/gehaltsrechner",
   "/es/ciudades/berlin",
   "/de/staedte/berlin",
   "/en/cities/munich",
   "/es/trabajo",
+  "/es/tramites",
+  "/es/mudarse-a-alemania",
+  "/es/como-investigamos",
+  "/es/ciudades",
   "/de/arbeit",
   "/en/guides",
   "/es/guias",
@@ -63,7 +68,8 @@ const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block])
 
 assert.ok(entries.length >= 100, "Unexpectedly small sitemap: inspect missing URLs");
 assert.equal(new Set(entries.map((entry) => entry.loc)).size, entries.length, "Duplicate sitemap URLs");
-const known = new Set(entries.map((entry) => entry.loc));
+const entriesByUrl = new Map(entries.map((entry) => [entry.loc, entry]));
+const known = new Set(entriesByUrl.keys());
 
 for (const entry of entries) {
   const url = new URL(entry.loc);
@@ -71,7 +77,7 @@ for (const entry of entries) {
   assert.ok(/^\/(en|es|de)(\/|$)/.test(url.pathname), "Unlocalized URL in sitemap: " + entry.loc);
   assert.ok(!url.search && !url.hash && !url.pathname.includes(":"), "Unexpected sitemap URL: " + entry.loc);
 
-  for (const locale of ["en", "es", "de"]) {
+  for (const locale of ["en", "es", "de", "x-default"]) {
     const alternate = entry.alternates.find((link) => link.hreflang === locale && link.rel === "alternate");
     assert.ok(alternate, "Missing " + locale + " hreflang in sitemap: " + entry.loc);
     assert.ok(known.has(alternate.href), "Alternate missing from sitemap: " + alternate.href);
@@ -92,9 +98,26 @@ for (const path of samples) {
   assert.equal(canonical[0].href, base + path, "Wrong canonical: " + path);
   assert.ok(known.has(base + path), "Canonical page missing from sitemap: " + path);
 
-  for (const locale of ["en", "es", "de"]) {
-    assert.ok(links.some((link) => link.rel === "alternate" && link.hreflang === locale),
-      "Missing head hreflang " + locale + ": " + path);
+  for (const locale of ["en", "es", "de", "x-default"]) {
+    const alternate = links.find((link) => link.rel === "alternate" && link.hreflang === locale);
+    const expected = entriesByUrl.get(base + path).alternates.find((link) => link.hreflang === locale);
+    assert.equal(alternate?.href, expected.href, "HTML and sitemap hreflang disagree for " + locale + ": " + path);
+  }
+
+  const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((match) => attributes(match[0]).href);
+  const resourceLinks = {
+    "/es/tramites": "/es/organismos-oficiales",
+    "/es/mudarse-a-alemania": "/es/visados-y-residencia",
+    "/es/como-investigamos": "/es/estado-datos",
+    "/es/ciudades": "/es/explorar-alemania",
+  };
+  if (resourceLinks[path]) assert.ok(anchors.includes(resourceLinks[path]), "Missing contextual link from " + path);
+  const obsoleteLinks = [
+    "/about", "/how-we-research", "/es/about", "/de/about", "/es/guides", "/de/guides",
+    "/es/privacy-policy", "/de/privacy-policy", "/tools/cost-of-living", "/tools/rental-scam-checker",
+  ];
+  for (const obsolete of obsoleteLinks) {
+    assert.ok(!anchors.includes(obsolete), "Internal link still points to a redirect: " + path + " → " + obsolete);
   }
   assert.match(html, /<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/, "Missing crawlable H1: " + path);
   assert.match(html, /<main\b/, "Missing main page content: " + path);
@@ -109,6 +132,8 @@ console.log("SEO crawl smoke test completed. Indexing and rankings still depend 
 
 // Historic Search Console URLs must redirect directly, never become duplicate pages.
 const legacyPairs = [
+  ["/es/ciudades/hamburg", "/es/ciudades/hamburgo"],
+  ["/de/staedte/munich", "/de/staedte/muenchen"],
   ["/de/guides/krankenversicherung-kosten-deutschland-2026", "/de/ratgeber/krankenversicherung-kosten-deutschland-2026"],
   ["/de/guides/kindergeld-deutschland-2026", "/de/ratgeber/kindergeld-deutschland-2026"],
   ["/de/guides/midijob-deutschland-2026", "/de/ratgeber/midijob-deutschland-2026"],
